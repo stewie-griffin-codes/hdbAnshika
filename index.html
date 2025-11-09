@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, My Love!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Dancing+Script:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+        background-color: #0f0c29;
+      }
+
+      .font-dancing {
+        font-family: "Dancing Script", cursive;
+      }
+
+      body {
+        background: linear-gradient(
+          -45deg,
+          #1a0a2e,
+          #3d1f4d,
+          #ff006e,
+          #8b2f97,
+          #1e0836
+        );
+        background-size: 400% 400%;
+        animation: spaceGradient 25s ease infinite;
+      }
+
+      @keyframes spaceGradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        25% {
+          background-position: 50% 100%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        75% {
+          background-position: 50% 0%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 1.5rem;
+        color: rgba(255, 105, 180, 0.8);
+        animation: float 10s linear infinite;
+        bottom: -50px;
+        user-select: none;
+        z-index: 40;
+        filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.6));
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 1s ease-out, transform 0.8s ease-out;
+        will-change: opacity, transform;
+      }
+
+      .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(26, 32, 44, 0.5);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #ff69b4, #ba55d3);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #ff1493, #9932cc);
+      }
+
+      .glass-effect {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 105, 180, 0.15),
+          rgba(138, 43, 226, 0.1)
+        );
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border: 1px solid rgba(255, 105, 180, 0.3);
+        box-shadow: 0 8px 32px rgba(255, 105, 180, 0.15),
+          0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+          0 4px 16px rgba(138, 43, 226, 0.2);
+      }
+
+      .photobanner-container {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent,
+          white 10%,
+          white 90%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          white 10%,
+          white 90%,
+          transparent
+        );
+      }
+
+      .photobanner {
+        display: flex;
+        width: max-content;
+        animation: photobanner-scroll 80s linear infinite;
+        gap: 20px;
+        padding: 10px 0;
+      }
+
+      .photobanner img {
+        height: 250px;
+        width: auto;
+        max-width: none;
+        object-fit: cover;
+        border: 4px solid white;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .photobanner-container:hover .photobanner {
+        animation-play-state: paused;
+      }
+
+      @keyframes photobanner-scroll {
+        0% {
+          transform: translateX(0%);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .pink-glow {
+        text-shadow: 0 0 20px rgba(255, 105, 180, 0.6),
+          0 0 40px rgba(255, 105, 180, 0.4), 0 0 60px rgba(255, 105, 180, 0.2);
+      }
+
+      .glass-effect:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 105, 180, 0.25),
+          rgba(138, 43, 226, 0.2)
+        );
+        border-color: rgba(255, 105, 180, 0.5);
+        box-shadow: 0 12px 48px rgba(255, 105, 180, 0.3),
+          0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+          0 6px 24px rgba(138, 43, 226, 0.3);
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+      }
+
+      @keyframes float-card {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .float-animation {
+        animation: float-card 6s ease-in-out infinite;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: translateX(-10px);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+          transform: translateX(10px);
+        }
+      }
+      .animate-shake {
+        animation: shake 0.5s ease-in-out;
+      }
+    </style>
+  </head>
+  <body class="text-white">
+    <audio id="birthday-song" loop>
+      <source src="./utils/song.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <div
+      id="mobile-blocker"
+      class="md:hidden flex flex-col items-center justify-center h-screen w-screen p-8 text-center bg-gray-900"
+    >
+      <svg
+        class="w-16 h-16 text-pink-400 mb-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
+        ></path>
+      </svg>
+      <h2 class="text-2xl font-bold text-white mb-2">Hey Princess!</h2>
+      <p class="text-lg text-gray-300">
+        This surprise was made for a bigger screen. Please open it on your
+        laptop or computer to see it properly. ❤️
+      </p>
+    </div>
+
+    <div
+      id="password-screen"
+      class="hidden md:flex flex-col items-center justify-center h-screen w-screen fixed inset-0 z-50 bg-gradient-to-br from-pink-900/30 via-purple-900/30 to-black/50 backdrop-blur-2xl transition-opacity duration-1000"
+    >
+      <div
+        class="bg-gradient-to-br from-pink-500/10 to-purple-500/10 p-10 rounded-2xl shadow-2xl border-2 border-pink-400/30 glass-effect"
+      >
+        <h2 class="text-3xl font-bold text-center text-white pink-glow mb-6">
+          A Special Surprise
+        </h2>
+        <p class="text-center text-gray-200 mb-6">
+          Please enter the password, my love:
+        </p>
+        <div class="flex flex-col space-y-4">
+          <input
+            type="password"
+            id="password-input"
+            class="p-3 bg-pink-500/10 border-2 border-pink-400/30 rounded-lg text-white placeholder-pink-300/50 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 glass-effect"
+            placeholder="Password..."
+          />
+          <button
+            id="password-button"
+            class="p-3 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-bold rounded-lg transition-all duration-300 shadow-lg shadow-pink-500/30"
+          >
+            Unlock
+          </button>
+          <p id="password-error" class="text-red-400 text-center hidden">
+            That's not it, silly! Try again.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="hearts-container"
+      class="fixed inset-0 pointer-events-none z-40"
+    ></div>
+
+    <main id="main-content" class="hidden md:block relative z-10">
+      <section
+        class="h-screen w-full flex flex-col items-center justify-center relative text-center p-8 overflow-hidden"
+      >
+        <div
+          class="absolute inset-0 bg-cover bg-center z-0"
+          style="background-image: url('./utils/home.jpg')"
+        >
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-pink-900/60 via-purple-900/50 to-black/70"
+          ></div>
+        </div>
+
+        <div class="relative z-10">
+          <h1
+            class="font-dancing text-8xl md:text-9xl font-bold text-white pink-glow mb-6"
+          >
+            Happy Birthday,
+          </h1>
+          <p
+            class="text-6xl md:text-7xl font-bold text-pink-300 pink-glow font-dancing"
+          >
+            My Everything
+          </p>
+        </div>
+
+        <button
+          id="music-button"
+          class="absolute bottom-10 right-10 z-20 glass-effect bg-pink-500/20 hover:bg-pink-500/40 text-white p-4 rounded-full transition-all duration-300 shadow-lg shadow-pink-500/30"
+          aria-label="Play/Pause Music"
+        >
+          <svg
+            id="play-icon"
+            class="w-6 h-6"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+          <svg
+            id="pause-icon"
+            class="w-6 h-6 hidden"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h1a1 1 0 001-1V8a1 1 0 00-1-1H8zm5 0a1 1 0 00-1 1v4a1 1 0 001 1h1a1 1 0 001-1V8a1 1 0 00-1-1h-1z"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+        </button>
+
+        <div class="absolute bottom-10 z-10 text-pink-300 animate-bounce">
+          <svg
+            class="w-8 h-8 filter drop-shadow-lg"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            ></path>
+          </svg>
+        </div>
+      </section>
+
+      <section
+        class="min-h-screen w-full py-32 px-4 md:px-12 lg:px-24 reveal-on-scroll"
+      >
+        <div class="max-w-5xl mx-auto">
+          <h2
+            class="font-dancing text-6xl text-center text-pink-300 pink-glow mb-16"
+          >
+            A few of my favorite moments of yours...
+          </h2>
+
+          <div
+            class="p-6 rounded-2xl shadow-2xl border-2 border-pink-400/30 glass-effect float-animation"
+          >
+            <div
+              id="carousel-container"
+              class="relative overflow-hidden rounded-lg"
+              style="height: 600px"
+            >
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100"
+              >
+                <img
+                  src="./utils/c0.png"
+                  alt="Memory 1"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c1.jpg"
+                  alt="Memory 2"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c2.jpg"
+                  alt="Memory 3"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c3.jpg"
+                  alt="Memory 4"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c4.jpg"
+                  alt="Memory 5"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c5.jpg"
+                  alt="Memory 6"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c6.jpg"
+                  alt="Memory 7"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c7.jpg"
+                  alt="Memory 8"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c8.jpg"
+                  alt="Memory 9"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c9.jpg"
+                  alt="Memory 10"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c10.jpg"
+                  alt="Memory 11"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c11.jpg"
+                  alt="Memory 12"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c12.jpg"
+                  alt="Memory 13"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c13.png"
+                  alt="Memory 14"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c15.jpg"
+                  alt="Memory 15"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c16.jpg"
+                  alt="Memory 16"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0"
+              >
+                <img
+                  src="./utils/c17.jpg"
+                  alt="Memory 17"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <button
+                id="carousel-prev"
+                class="absolute top-1/2 left-4 -translate-y-1/2 glass-effect bg-pink-500/30 hover:bg-pink-500/50 text-white p-4 rounded-full transition-all duration-300 z-10 shadow-lg shadow-pink-500/30"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 19l-7-7 7-7"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                id="carousel-next"
+                class="absolute top-1/2 right-4 -translate-y-1/2 glass-effect bg-pink-500/30 hover:bg-pink-500/50 text-white p-4 rounded-full transition-all duration-300 z-10 shadow-lg shadow-pink-500/30"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="min-h-screen w-full py-32 px-4 md:px-12 lg:px-24 flex items-center justify-center reveal-on-scroll"
+      >
+        <div class="max-w-4xl mx-auto w-full">
+          <h2
+            class="font-dancing text-6xl text-center text-pink-300 pink-glow mb-16"
+          >
+            A Few Reasons Why I Love You...
+          </h2>
+          <div
+            class="p-10 rounded-2xl shadow-2xl border-2 border-pink-400/30 glass-effect float-animation"
+          >
+            <ul class="space-y-6">
+              <li class="flex items-start text-2xl text-gray-200">
+                <span class="text-pink-400 mr-4 mt-1">❤️</span>
+                Your incredible habit of giving me weird ahh nicknames.
+              </li>
+              <li class="flex items-start text-2xl text-gray-200">
+                <span class="text-pink-400 mr-4 mt-1">❤️</span>
+                The way your eyes light up when you laugh.
+              </li>
+              <li class="flex items-start text-2xl text-gray-200">
+                <span class="text-pink-400 mr-4 mt-1">❤️</span>
+                How you make my boring weekend adventure.
+              </li>
+              <li class="flex items-start text-2xl text-gray-200">
+                <span class="text-pink-400 mr-4 mt-1">❤️</span>
+                Your passion for our future together.
+              </li>
+              <li class="flex items-start text-2xl text-gray-200">
+                <span class="text-pink-400 mr-4 mt-1">❤️</span>
+                ...and so, so many more.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="min-h-screen w-full py-32 px-4 md:px-12 lg:px-24 flex items-center justify-center reveal-on-scroll"
+      >
+        <div class="max-w-4xl mx-auto text-center">
+          <blockquote
+            class="font-dancing text-5xl md:text-6xl text-white pink-glow italic leading-tight"
+          >
+            "If I know what love is, it is because of you."
+          </blockquote>
+          <p class="text-2xl text-pink-300 pink-glow mt-8">
+            - Hermann Hesse (but I said it louder)
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="min-h-screen w-full py-32 px-4 md:px-12 lg:px-24 flex items-center justify-center reveal-on-scroll"
+      >
+        <div class="max-w-6xl mx-auto text-center">
+          <h2
+            class="font-dancing text-6xl text-center text-pink-300 pink-glow mb-16"
+          >
+            Our Little Universe
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div
+              class="p-8 rounded-2xl shadow-2xl border-2 border-pink-400/30 glass-effect transform hover:scale-105 transition-transform duration-300 float-animation"
+            >
+              <svg
+                class="w-16 h-16 text-pink-400 mx-auto filter drop-shadow-lg"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                ></path>
+              </svg>
+              <h3 class="text-2xl font-bold text-white mt-6 mb-2">
+                The Day We Met
+              </h3>
+              <p class="text-lg text-gray-300">22-Oct-2022</p>
+            </div>
+
+            <div
+              class="p-8 rounded-2xl shadow-2xl border-2 border-pink-400/30 glass-effect transform hover:scale-105 transition-transform duration-300 float-animation"
+              style="animation-delay: 1s"
+            >
+              <svg
+                class="w-16 h-16 text-pink-400 mx-auto filter drop-shadow-lg"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                ></path>
+              </svg>
+              <h3 class="text-2xl font-bold text-white mt-6 mb-2">
+                Our First Date
+              </h3>
+              <p class="text-lg text-gray-300">15-July-2025</p>
+            </div>
+
+            <div
+              class="p-8 rounded-2xl shadow-2xl border-2 border-pink-400/30 glass-effect transform hover:scale-105 transition-transform duration-300 float-animation"
+              style="animation-delay: 2s"
+            >
+              <svg
+                class="w-16 h-16 text-pink-400 mx-auto filter drop-shadow-lg"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                ></path>
+              </svg>
+              <h3 class="text-2xl font-bold text-white mt-6 mb-2">Today...</h3>
+              <p class="text-lg text-gray-300">09-11-2025</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="min-h-screen w-full py-32 px-4 md:px-12 lg:px-24 reveal-on-scroll"
+      >
+        <div class="max-w-6xl mx-auto">
+          <h2
+            class="font-dancing text-6xl text-center text-pink-300 pink-glow mb-16"
+          >
+            Three little letters for you...
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div
+              class="card-trigger p-8 rounded-2xl shadow-2xl border-2 border-pink-400/30 glass-effect transform hover:scale-105 hover:shadow-pink-500/50 transition-all duration-300 cursor-pointer float-animation"
+              data-modal-id="letter1-modal"
+            >
+              <h3 class="text-3xl font-bold text-white mb-4">The Past</h3>
+              <p class="text-gray-300">
+                A look back at where we started and how we grew together. Click
+                to open...
+              </p>
+            </div>
+
+            <div
+              class="card-trigger p-8 rounded-2xl shadow-2xl border-2 border-pink-400/30 glass-effect transform hover:scale-105 hover:shadow-pink-500/50 transition-all duration-300 cursor-pointer float-animation"
+              style="animation-delay: 1s"
+              data-modal-id="letter2-modal"
+            >
+              <h3 class="text-3xl font-bold text-white mb-4">The Present</h3>
+              <p class="text-gray-300">
+                My thoughts on this very moment, on your special day. Click to
+                open...
+              </p>
+            </div>
+
+            <div
+              class="card-trigger p-8 rounded-2xl shadow-2xl border-2 border-pink-400/30 glass-effect transform hover:scale-105 hover:shadow-pink-500/50 transition-all duration-300 cursor-pointer float-animation"
+              style="animation-delay: 2s"
+              data-modal-id="letter3-modal"
+            >
+              <h3 class="text-3xl font-bold text-white mb-4">The Future</h3>
+              <p class="text-gray-300">
+                All the dreams and adventures I can't wait to share with you.
+                Click to open...
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="w-full py-32 reveal-on-scroll">
+        <h2
+          class="font-dancing text-6xl text-center text-pink-300 pink-glow mb-16"
+        >
+          Our Photo Reel
+        </h2>
+        <div
+          class="photobanner-container glass-effect border-2 border-pink-400/20"
+        >
+          <div class="photobanner">
+            <img src="./utils/i1.jpg" alt="Photo 1" />
+            <img src="./utils/i2.jpg" alt="Photo 2" />
+            <img src="./utils/i3.jpg" alt="Photo 3" />
+            <img src="./utils/i4.jpg" alt="Photo 4" />
+            <img src="./utils/i5.jpg" alt="Photo 5" />
+            <img src="./utils/i6.jpg" alt="Photo 6" />
+            <img src="./utils/i7.jpg" alt="Photo 7" />
+            <img src="./utils/i8.jpg" alt="Photo 8" />
+            <img src="./utils/i9.jpg" alt="Photo 9" />
+            <img src="./utils/i10.jpg" alt="Photo 10" />
+            <img src="./utils/i11.jpg" alt="Photo 11" />
+            <img src="./utils/i12.jpg" alt="Photo 12" />
+            <img src="./utils/i1.jpg" alt="Photo 1" />
+            <img src="./utils/i2.jpg" alt="Photo 2" />
+            <img src="./utils/i3.jpg" alt="Photo 3" />
+            <img src="./utils/i4.jpg" alt="Photo 4" />
+            <img src="./utils/i5.jpg" alt="Photo 5" />
+            <img src="./utils/i6.jpg" alt="Photo 6" />
+            <img src="./utils/i7.jpg" alt="Photo 7" />
+            <img src="./utils/i8.jpg" alt="Photo 8" />
+            <img src="./utils/i9.jpg" alt="Photo 9" />
+            <img src="./utils/i10.jpg" alt="Photo 10" />
+            <img src="./utils/i11.jpg" alt="Photo 11" />
+            <img src="./utils/i12.jpg" alt="Photo 12" />
+          </div>
+        </div>
+      </section>
+
+      <footer class="w-full py-16 text-center reveal-on-scroll">
+        <p class="text-lg text-gray-400">Made with ❤️ by Saksham</p>
+      </footer>
+    </main>
+
+    <div
+      id="letter1-modal"
+      class="modal-backdrop hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xl flex items-center justify-center p-8 transition-opacity duration-300"
+    >
+      <div
+        class="modal-content text-gray-200 p-8 rounded-2xl shadow-2xl border-2 border-pink-400/40 max-w-2xl w-full max-h-[80vh] overflow-y-auto relative glass-effect"
+      >
+        <button
+          class="modal-close-btn absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+        <h2 class="text-4xl font-dancing text-pink-300 mb-6">
+          About Our Past...
+        </h2>
+        <div
+          class="space-y-4 prose prose-lg prose-invert text-gray-300 max-w-none"
+        >
+          <p>Hey,</p>
+          <p>
+            If I could go back to the day we first met, I'd do it in a
+            heartbeat. That moment still replays in my head like it just
+            happened yesterday. The awkward smiles, the excitement, the weird
+            comfort that kicked in way too soon — that's when I knew you were
+            gonna matter.
+          </p>
+          <p>
+            We've come a long way since then, haven't we? Not everything's been
+            perfect, and I've definitely had my share of screw-ups. I know I've
+            hurt you sometimes, and I hate that I did. But the fact that you
+            still chose to stay, to forgive, to love me through my chaos… that
+            means more than anything.
+          </p>
+          <p>
+            I miss how simple it all felt in the beginning — just us, figuring
+            things out, no pressure, no plans, just vibes and endless talks. I
+            didn't know what love felt like back then, but I do now. And it's
+            because of you.
+          </p>
+          <p>With all my love,</p>
+          <p>Saksham</p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="letter2-modal"
+      class="modal-backdrop hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xl flex items-center justify-center p-8 transition-opacity duration-300"
+    >
+      <div
+        class="modal-content text-gray-200 p-8 rounded-2xl shadow-2xl border-2 border-pink-400/40 max-w-2xl w-full max-h-[80vh] overflow-y-auto relative glass-effect"
+      >
+        <button
+          class="modal-close-btn absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+        <h2 class="text-4xl font-dancing text-pink-300 mb-6">About Today...</h2>
+        <div
+          class="space-y-4 prose prose-lg prose-invert text-gray-300 max-w-none"
+        >
+          <p>Right now, it's you. Always you.</p>
+          <p>
+            I know I'm not the easiest person to love. I don't talk much about
+            how I feel, I keep things bottled up, and I end up looking like I
+            don't care. But I do. I care way too much, I just don't know how to
+            show it right.
+          </p>
+          <p>
+            You have this energy — the way you talk about your dreams, your
+            plans, your future. I swear, I could listen to you for hours. You
+            make everything sound possible. You make us sound possible. I love
+            how serious you are about life but still goofy enough to make me
+            laugh when I'm annoyed.
+          </p>
+          <p>
+            I see how hard you're trying even when you don't feel like you're
+            doing enough. I see the stress, the late nights, the doubts. And I
+            just want you to know — you're doing fine. Better than you think.
+            You've already achieved so much, and this is just the start.
+          </p>
+          <p>
+            And no, I'm not going anywhere. Not for anyone, not for anything.
+            You're it for me.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="letter3-modal"
+      class="modal-backdrop hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xl flex items-center justify-center p-8 transition-opacity duration-300"
+    >
+      <div
+        class="modal-content text-gray-200 p-8 rounded-2xl shadow-2xl border-2 border-pink-400/40 max-w-2xl w-full max-h-[80vh] overflow-y-auto relative glass-effect"
+      >
+        <button
+          class="modal-close-btn absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+        <h2 class="text-4xl font-dancing text-pink-300 mb-6">
+          About Our Future...
+        </h2>
+        <div
+          class="space-y-4 prose prose-lg prose-invert text-gray-300 max-w-none"
+        >
+          <p>
+            When I think about what's ahead, I don't see some big movie-type
+            thing. I just see you. Maybe it's us sitting on a balcony somewhere,
+            you talking about our next trip, me pretending to listen but
+            actually just staring at you because I still can't believe you're
+            mine.
+          </p>
+          <p>
+            I don't need fancy. I just need real — your tired rants, your random
+            hugs, your sleepy voice, all of it. I want the kind of life where
+            it's always you walking beside me, no matter where we end up.
+          </p>
+          <p>
+            I'll probably still mess up sometimes, still say dumb things, still
+            annoy you. But I promise I'll keep trying. I'll keep learning how to
+            love you better, because you're worth that effort every single day.
+          </p>
+          <p>
+            You're my person. My peace. My favorite story to tell.<br />It's
+            always going to be you — from the first memory to the last.
+          </p>
+          <p>Love you endlessly,<br />Saksham</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const passwordScreen = document.getElementById("password-screen");
+        const passwordInput = document.getElementById("password-input");
+        const passwordButton = document.getElementById("password-button");
+        const passwordError = document.getElementById("password-error");
+        const mainContent = document.getElementById("main-content");
+
+        const correctPassword = "Happy22Ch@$mish";
+
+        setTimeout(() => {
+          passwordInput.focus();
+        }, 100);
+
+        passwordButton.addEventListener("click", checkPassword);
+        passwordInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            checkPassword();
+          }
+        });
+
+        function checkPassword() {
+          if (passwordInput.value === correctPassword) {
+            passwordError.classList.add("hidden");
+            passwordScreen.classList.add("opacity-0");
+            passwordScreen.classList.add("pointer-events-none");
+
+            setTimeout(() => {
+              passwordScreen.classList.add("hidden");
+            }, 1000);
+
+            mainContent.classList.remove("hidden");
+            setInterval(createHeart, 300);
+            playMusic();
+          } else {
+            passwordError.classList.remove("hidden");
+            passwordInput.value = "";
+            passwordScreen.firstElementChild.classList.add("animate-shake");
+            setTimeout(() => {
+              passwordScreen.firstElementChild.classList.remove(
+                "animate-shake"
+              );
+            }, 500);
+          }
+        }
+
+        const musicButton = document.getElementById("music-button");
+        const birthdaySong = document.getElementById("birthday-song");
+        const playIcon = document.getElementById("play-icon");
+        const pauseIcon = document.getElementById("pause-icon");
+
+        function playMusic() {
+          birthdaySong
+            .play()
+            .then(() => {
+              playIcon.classList.add("hidden");
+              pauseIcon.classList.remove("hidden");
+            })
+            .catch((e) => {
+              console.warn(
+                "Audio autoplay was blocked by the browser. User must click play."
+              );
+              playIcon.classList.remove("hidden");
+              pauseIcon.classList.add("hidden");
+            });
+        }
+
+        function pauseMusic() {
+          birthdaySong.pause();
+          playIcon.classList.remove("hidden");
+          pauseIcon.classList.add("hidden");
+        }
+
+        musicButton.addEventListener("click", () => {
+          if (birthdaySong.paused) {
+            playMusic();
+          } else {
+            pauseMusic();
+          }
+        });
+
+        const heartsContainer = document.getElementById("hearts-container");
+        function createHeart() {
+          if (document.hidden) return;
+          const heart = document.createElement("div");
+          heart.innerHTML = "❤️";
+          heart.classList.add("heart");
+          heart.style.left = `${Math.random() * 100}vw`;
+          heart.style.animationDuration = `${Math.random() * 5 + 7}s`;
+          heart.style.fontSize = `${Math.random() * 1 + 0.75}rem`;
+          heart.style.opacity = Math.random() * 0.5 + 0.3;
+          heartsContainer.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 12000);
+        }
+
+        const slides = document.querySelectorAll(".carousel-slide");
+        const prevButton = document.getElementById("carousel-prev");
+        const nextButton = document.getElementById("carousel-next");
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+          slides.forEach((slide, i) => {
+            slide.classList.toggle("opacity-0", i !== index);
+            slide.classList.toggle("opacity-100", i === index);
+          });
+        }
+
+        function nextSlide() {
+          currentSlide =
+            currentSlide < slides.length - 1 ? currentSlide + 1 : 0;
+          showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+          currentSlide =
+            currentSlide > 0 ? currentSlide - 1 : slides.length - 1;
+          showSlide(currentSlide);
+        }
+
+        function startSlideShow() {
+          slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopSlideShow() {
+          clearInterval(slideInterval);
+        }
+
+        prevButton.addEventListener("click", () => {
+          prevSlide();
+          stopSlideShow();
+        });
+
+        nextButton.addEventListener("click", () => {
+          nextSlide();
+          stopSlideShow();
+        });
+
+        startSlideShow();
+
+        const cardTriggers = document.querySelectorAll(".card-trigger");
+        const modalCloseBtns = document.querySelectorAll(".modal-close-btn");
+        const modalBackdrops = document.querySelectorAll(".modal-backdrop");
+
+        cardTriggers.forEach((trigger) => {
+          trigger.addEventListener("click", () => {
+            const modalId = trigger.getAttribute("data-modal-id");
+            const modal = document.getElementById(modalId);
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+          });
+        });
+
+        function closeModal(modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          document.body.style.overflow = "auto";
+        }
+
+        modalCloseBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            closeModal(btn.closest(".modal-backdrop"));
+          });
+        });
+
+        modalBackdrops.forEach((backdrop) => {
+          backdrop.addEventListener("click", (e) => {
+            if (e.target === backdrop) {
+              closeModal(backdrop);
+            }
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            modalBackdrops.forEach((backdrop) => {
+              if (!backdrop.classList.contains("hidden")) {
+                closeModal(backdrop);
+              }
+            });
+          }
+        });
+
+        const revealElements = document.querySelectorAll(".reveal-on-scroll");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+              } else {
+                entry.target.classList.remove("is-visible");
+              }
+            });
+          },
+          {
+            threshold: 0.15,
+          }
+        );
+
+        revealElements.forEach((el) => {
+          observer.observe(el);
+        });
+      });
+    </script>
+  </body>
+</html>
